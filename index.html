@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Lehmanns Operatorentrainer</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg2: #0f172a;
+      --panel: rgba(15, 23, 42, .90);
+      --panel2: rgba(2, 6, 23, .72);
+      --line: rgba(148, 163, 184, .25);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --muted2: #93a4b8;
+      --blue: #2563eb;
+      --blue2: #60a5fa;
+      --teal: #0f766e;
+      --teal2: #2dd4bf;
+      --violet: #7c3aed;
+      --violet2: #a78bfa;
+      --gold: #fbbf24;
+      --orange: #f97316;
+      --green: #22c55e;
+      --red: #ef4444;
+      --rose: #fb7185;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .42);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      min-height: 100%;
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(96, 165, 250, .28), transparent 26%),
+        radial-gradient(circle at 92% 14%, rgba(45, 212, 191, .20), transparent 25%),
+        radial-gradient(circle at 55% 98%, rgba(167, 139, 250, .18), transparent 28%),
+        linear-gradient(180deg, #020617, var(--bg2) 55%, #07111f);
+      overflow-x: hidden;
+    }
+
+    button, input, select { font: inherit; }
+
+    .app {
+      width: min(1440px, calc(100% - 28px));
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 20px 0 34px;
+    }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(15, 23, 42, .92), rgba(2, 6, 23, .74));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(22px, 3vw, 38px);
+      margin-bottom: 18px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background:
+        linear-gradient(120deg, rgba(96,165,250,.16), transparent 32%),
+        radial-gradient(circle at 86% 18%, rgba(251,191,36,.14), transparent 20%);
+      pointer-events: none;
+    }
+    .hero > * { position: relative; z-index: 1; }
+
+    .topline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+      color: #bfdbfe;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid rgba(147,197,253,.30);
+      background: rgba(15, 23, 42, .62);
+      color: #bfdbfe;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: .95rem;
+    }
+
+    .title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.25rem, 5vw, 4.9rem);
+      line-height: .98;
+      letter-spacing: -.035em;
+      text-shadow: 0 12px 34px rgba(0,0,0,.34);
+    }
+    .subtitle {
+      margin: 12px 0 0;
+      color: #bfdbfe;
+      font-size: clamp(1.02rem, 1.8vw, 1.25rem);
+      line-height: 1.55;
+      max-width: 1000px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+      margin-top: 24px;
+    }
+    .logo-orb {
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border: 7px solid rgba(96, 165, 250, .96);
+      background: radial-gradient(circle at 50% 20%, #1e3a8a, #172554 55%, #020617 100%);
+      box-shadow: inset 0 0 35px rgba(96,165,250,.20), 0 20px 42px rgba(0,0,0,.35);
+      margin: 0 auto;
+    }
+    .logo-orb::before, .logo-orb::after {
+      content: "✦";
+      position: absolute;
+      color: var(--gold);
+      font-size: 2.1rem;
+      animation: twinkle 2.2s ease-in-out infinite;
+    }
+    .logo-orb::before { top: 6px; left: 4px; }
+    .logo-orb::after { top: 24px; right: 16px; color: #34d399; animation-delay: .55s; }
+    .sheet {
+      width: 78px;
+      height: 108px;
+      border: 5px solid #2563eb;
+      background: linear-gradient(180deg, #dbeafe, #bfdbfe);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.42);
+      position: relative;
+    }
+    .sheet::before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 24px;
+      height: 7px;
+      border-radius: 4px;
+      background: #1d4ed8;
+      box-shadow: 0 25px 0 #1d4ed8, 0 50px 0 #1d4ed8;
+    }
+    .sheet::after {
+      content: "?";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -42px;
+      text-align: center;
+      color: var(--gold);
+      font: 900 50px Georgia, serif;
+    }
+
+    .controls-card {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      background: rgba(15, 23, 42, .55);
+      border: 1px solid rgba(148,163,184,.20);
+      border-radius: 24px;
+      margin-top: 16px;
+    }
+    .controls-title {
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin: 0;
+    }
+    .time-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .time-chip {
+      border: 1px solid rgba(148,163,184,.26);
+      background: rgba(2, 6, 23, .52);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 13px;
+      cursor: pointer;
+      font-weight: 900;
+      transition: transform .16s ease, background .16s ease, border-color .16s ease;
+    }
+    .time-chip:hover { transform: translateY(-1px); border-color: rgba(96,165,250,.70); }
+    .time-chip.active {
+      background: linear-gradient(180deg, #60a5fa, #2563eb);
+      border-color: rgba(147,197,253,.90);
+      box-shadow: 0 12px 28px rgba(37,99,235,.28);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .mode-card {
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mode-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255,255,255,.11), transparent 34%);
+      pointer-events: none;
+    }
+    .mode-card > * { position: relative; z-index: 1; }
+    .mode-card h2 {
+      margin: 0 0 10px;
+      font-family: Georgia, serif;
+      font-size: clamp(1.7rem, 2.5vw, 2.45rem);
+      line-height: 1.05;
+    }
+    .mode-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-weight: 650;
+    }
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      color: #fff;
+      border-radius: 18px;
+      padding: 14px 18px;
+      font-weight: 950;
+      letter-spacing: .01em;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 16px 28px rgba(0,0,0,.28);
+      transition: transform .16s ease, filter .16s ease, opacity .16s ease;
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.01); filter: brightness(1.08); }
+    .btn:active:not(:disabled) { transform: translateY(0) scale(.99); }
+    .btn:disabled { opacity: .52; cursor: default; }
+    .btn.full { width: 100%; }
+    .blue { background: linear-gradient(180deg, #60a5fa, #2563eb); }
+    .teal { background: linear-gradient(180deg, #2dd4bf, #0f766e); }
+    .violet { background: linear-gradient(180deg, #a78bfa, #7c3aed); }
+    .orange { background: linear-gradient(180deg, #fbbf24, #f97316); color: #111827; }
+    .slate { background: linear-gradient(180deg, #64748b, #334155); }
+    .red { background: linear-gradient(180deg, #fb7185, #dc2626); }
+    .green { background: linear-gradient(180deg, #4ade80, #16a34a); color: #052e16; }
+
+    .screen { animation: fadeIn .28s ease both; }
+
+    .setup-wrap { max-width: 980px; margin: 0 auto; }
+    .setup-card { padding: 28px; }
+    .setup-card h2 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+    }
+    .setup-sub { margin: 8px 0 22px; color: #bfdbfe; font-weight: 800; line-height: 1.55; }
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+    .player-row {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+    .badge {
+      min-height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-weight: 1000;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
+    }
+    .p1 { background: linear-gradient(180deg,#60a5fa,#2563eb); }
+    .p2 { background: linear-gradient(180deg,#a78bfa,#7c3aed); }
+    .p3 { background: linear-gradient(180deg,#4ade80,#16a34a); color: #052e16; }
+    .p4 { background: linear-gradient(180deg,#fbbf24,#f97316); color: #111827; }
+    input[type="text"] {
+      width: 100%;
+      color: var(--text);
+      background: rgba(2, 6, 23, .65);
+      border: 1px solid rgba(148,163,184,.30);
+      border-radius: 18px;
+      padding: 15px 16px;
+      outline: none;
+      transition: box-shadow .18s ease, border-color .18s ease;
+    }
+    input[type="text"]:focus {
+      border-color: rgba(96,165,250,.90);
+      box-shadow: 0 0 0 4px rgba(96,165,250,.16);
+    }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 16px;
+      min-height: calc(100vh - 42px);
+    }
+    .sidebar, .content { padding: 18px; }
+    .sidebar { display: flex; flex-direction: column; gap: 14px; }
+    .sidebar-title {
+      margin: 0;
+      font-family: Georgia, serif;
+      color: var(--gold);
+      font-size: 2rem;
+      line-height: 1.05;
+    }
+    .progress-label { color: var(--muted); font-weight: 900; line-height: 1.45; }
+    .timer-box {
+      display: none;
+      border-radius: 18px;
+      border: 1px solid rgba(148,163,184,.22);
+      background: rgba(2, 6, 23, .55);
+      padding: 13px;
+    }
+    .timer-box.active { display: block; }
+    .timer-line { display: flex; justify-content: space-between; gap: 10px; color: #bfdbfe; font-weight: 1000; margin-bottom: 10px; }
+    .timer-track {
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(148,163,184,.22);
+    }
+    .timer-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #22c55e, #fbbf24, #ef4444);
+      transition: width .18s linear;
+    }
+    .stat-list { display: grid; gap: 10px; }
+    .stat-card {
+      border-radius: 18px;
+      padding: 4px;
+      background: linear-gradient(180deg, #60a5fa, #2563eb);
+    }
+    .stat-inner {
+      background: rgba(2, 6, 23, .78);
+      border-radius: 14px;
+      padding: 13px;
+    }
+    .stat-name { font-family: Georgia, serif; font-size: 1.08rem; margin-bottom: 5px; }
+    .stat-value { font-size: 1.65rem; color: var(--gold); font-weight: 1000; }
+    .stat-sub { margin-top: 4px; color: var(--muted); font-size: .94rem; font-weight: 750; }
+    .turn-card { border-radius: 18px; padding: 4px; transition: transform .18s ease, box-shadow .18s ease; }
+    .turn-card.active { transform: translateY(-1px); box-shadow: 0 0 0 2px rgba(251,191,36,.55), 0 0 24px rgba(251,191,36,.20); }
+    .turn-inner { background: rgba(2, 6, 23, .78); border-radius: 14px; padding: 13px; }
+    .turn-name { font-family: Georgia, serif; font-size: 1.18rem; margin-bottom: 5px; overflow-wrap: anywhere; }
+    .turn-points { color: var(--gold); font-size: 1.25rem; font-weight: 1000; }
+    .turn-line { color: var(--muted); font-weight: 750; margin-top: 4px; font-size: .95rem; }
+    .side-note { color: #bfdbfe; line-height: 1.5; font-style: italic; font-weight: 700; }
+    .sidebar-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .content { display: flex; flex-direction: column; min-width: 0; }
+    .question-shell {
+      border-radius: 28px;
+      padding: 5px;
+      background: linear-gradient(180deg, #60a5fa, #2563eb);
+      margin-bottom: 14px;
+    }
+    .question-card { border-radius: 24px; background: rgba(2, 6, 23, .84); padding: clamp(16px, 2.5vw, 24px); }
+    .question-head {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .small-orb {
+      width: 112px;
+      height: 112px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 20%, #1e3a8a, #172554 55%, #020617 100%);
+      border: 4px solid rgba(96,165,250,.92);
+      margin: 2px auto 0;
+      position: relative;
+    }
+    .small-sheet { width: 52px; height: 73px; border: 4px solid #2563eb; background: #dbeafe; position: relative; }
+    .small-sheet::before { content: ""; position: absolute; left: 12px; right: 12px; top: 16px; height: 5px; background: #1d4ed8; box-shadow: 0 18px 0 #1d4ed8, 0 36px 0 #1d4ed8; }
+    .small-sheet::after { content: "?"; position: absolute; left: 0; right: 0; bottom: -32px; text-align: center; font: 900 39px Georgia, serif; color: var(--gold); }
+    .question-kicker { color: var(--teal2); font-weight: 1000; letter-spacing: .03em; text-transform: uppercase; font-size: .9rem; margin-bottom: 8px; }
+    .question-title {
+      margin: 0 0 10px;
+      font-family: Georgia, serif;
+      font-size: clamp(1.55rem, 2.6vw, 2.45rem);
+      line-height: 1.08;
+    }
+    .question-text {
+      margin: 0;
+      color: #dbeafe;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.13rem, 1.85vw, 1.72rem);
+      line-height: 1.34;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
+    .question-text.long { font-size: clamp(1.02rem, 1.5vw, 1.32rem); line-height: 1.46; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .meta-chip { color: #bfdbfe; background: rgba(96,165,250,.12); border: 1px solid rgba(96,165,250,.24); border-radius: 999px; padding: 7px 10px; font-weight: 900; font-size: .92rem; }
+    .feedback {
+      min-height: 48px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+      font-weight: 900;
+      margin: 2px 0 12px;
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      flex: 1;
+    }
+    .choice {
+      border: 0;
+      cursor: pointer;
+      border-radius: 24px;
+      padding: 4px;
+      background: rgba(148,163,184,.22);
+      min-height: 150px;
+      color: var(--text);
+      display: flex;
+      transition: transform .16s ease, filter .16s ease;
+    }
+    .choice:hover:not(.locked) { transform: translateY(-2px); filter: brightness(1.08); }
+    .choice-inner {
+      width: 100%;
+      border-radius: 20px;
+      background: rgba(15,23,42,.96);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+    }
+    .choice-badge {
+      align-self: flex-start;
+      min-width: 50px;
+      text-align: center;
+      border-radius: 14px;
+      padding: 9px 11px;
+      font-family: Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 1000;
+      background: rgba(45,212,191,.75);
+      color: #042f2e;
+    }
+    .choice-text {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: clamp(1.18rem, 1.6vw, 1.55rem);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      padding: 6px;
+    }
+    .choice.binary .choice-text { font-size: clamp(1.5rem, 2.3vw, 2.05rem); }
+    .choice.locked { cursor: default; }
+    .choice.correct { background: var(--green); }
+    .choice.correct .choice-inner { background: #14532d; }
+    .choice.correct .choice-badge { background: #86efac; color: #052e16; }
+    .choice.wrong { background: var(--red); }
+    .choice.wrong .choice-inner { background: #7f1d1d; }
+    .choice.wrong .choice-badge { background: #fca5a5; color: #450a0a; }
+    .choice.highlight { background: var(--orange); }
+    .choice.highlight .choice-inner { background: #78350f; }
+    .explanation-box {
+      display: none;
+      margin-top: 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(148,163,184,.24);
+      background: rgba(2, 6, 23, .54);
+      color: #e2e8f0;
+      padding: 15px 17px;
+      line-height: 1.55;
+      font-weight: 720;
+    }
+    .explanation-box.active { display: block; animation: fadeIn .2s ease both; }
+
+    .results-wrap { display: grid; gap: 18px; }
+    .results-card { padding: 24px; }
+    .results-title { margin: 0; font-family: Georgia, serif; font-size: clamp(2rem, 3.5vw, 3rem); color: var(--gold); }
+    .results-sub { color: #bfdbfe; font-weight: 780; line-height: 1.55; margin: 8px 0 0; }
+    .result-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+    .winner-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 16px; }
+    .rank-list { display: grid; gap: 10px; margin-top: 16px; }
+    .rank-card { border-radius: 20px; padding: 4px; }
+    .rank-inner { background: rgba(2, 6, 23, .82); border-radius: 16px; padding: 15px; }
+    .rank-name { font-family: Georgia, serif; font-size: 1.35rem; margin-bottom: 6px; overflow-wrap: anywhere; }
+    .rank-line { color: var(--muted); font-weight: 800; }
+
+    .confetti-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 100; }
+    .piece { position: absolute; width: 12px; height: 12px; opacity: .95; animation: fall linear forwards; }
+    .piece.circle { border-radius: 999px; }
+    .sparkle { position: absolute; width: 12px; height: 12px; border-radius: 999px; opacity: .95; pointer-events: none; animation: sparkleMove .65s ease forwards; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes twinkle { 0%,100% { transform: scale(1) rotate(0deg); opacity: 1; } 50% { transform: scale(1.18) rotate(14deg); opacity: .72; } }
+    @keyframes fall { to { transform: translate3d(var(--dx), 110vh, 0) rotate(var(--rot)); opacity: .95; } }
+    @keyframes sparkleMove { 0% { transform: scale(.45) translate(0,0); opacity: 1; } 100% { transform: scale(1.4) translate(var(--sx), var(--sy)); opacity: 0; } }
+
+    @media (max-width: 1180px) {
+      .mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quiz-layout { grid-template-columns: 1fr; }
+      .sidebar { order: 2; }
+      .content { order: 1; }
+      .stat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .app { width: min(100% - 18px, 1440px); padding-top: 10px; }
+      .hero-grid, .mode-grid, .players-grid, .result-grid, .winner-grid, .choices, .question-head, .stat-list { grid-template-columns: 1fr; }
+      .logo-orb { width: 150px; height: 150px; }
+      .mode-card { min-height: 235px; }
+      .question-card { padding: 15px; }
+      .small-orb { margin-bottom: 8px; }
+      .choice { min-height: 120px; }
+      .button-row, .sidebar-actions { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="confetti-layer" id="confettiLayer"></div>
+  <div class="app" id="app"></div>
+
+  <script>
+    const APP_VERSION = "2026-04-27-neu-zeitlimit-entweder-oder-duell";
+
+    const OPERATORS = [
+      { operator: "erörtern", definition: "Eine These oder Problemstellung auf ihren Wert und ihre Stichhaltigkeit hin abwägend prüfen und auf dieser Grundlage eine eigene Stellungnahme dazu entwickeln. Die Erörterung einer historischen Darstellung setzt deren Analyse voraus.", afb: "I–III" },
+      { operator: "interpretieren", definition: "Sinnzusammenhänge aus Quellen erschließen und eine begründete Stellungnahme abgeben, die auf einer Analyse, Erläuterung und Bewertung beruht.", afb: "I–III" },
+      { operator: "analysieren", definition: "Formale Merkmale von Materialien untersuchen und Inhalt und Gedankengang von Materialien (Quellen, Darstellungen) wiedergeben bzw. Bildelemente (Karikaturen, historische Gemälde) beschreiben.", afb: "überw. II" },
+      { operator: "begründen", definition: "Aussagen (z. B. Urteil, These, Wertung) durch Argumente stützen, die auf historischen Beispielen und anderen Belegen gründen.", afb: "überw. II" },
+      { operator: "beschreiben", definition: "Merkmale / Aspekte eines Sachverhaltes oder eines Materials detailliert darstellen.", afb: "I–II" },
+      { operator: "beurteilen", definition: "Den Stellenwert historischer Sachverhalte in einem Zusammenhang bestimmen, um ohne persönlichen Wertebezug zu einem begründeten Sachurteil zu gelangen.", afb: "III" },
+      { operator: "bewerten", definition: "Wie Operator ‚beurteilen‘, aber zusätzlich mit Offenlegen und Begründen eigener Wertmaßstäbe, die Pluralität einschließen und zu einem Werturteil führen, das auf den Wertvorstellungen des Grundgesetzes basiert.", afb: "III" },
+      { operator: "charakterisieren", definition: "Historische Sachverhalte in ihren Eigenarten beschreiben und diese dann unter einem bestimmten Gesichtspunkt zusammenfassen.", afb: "II–III" },
+      { operator: "einordnen", definition: "Einen oder mehrere historische Sachverhalte in einen historischen Zusammenhang stellen.", afb: "überw. II" },
+      { operator: "entwickeln", definition: "Auf der Grundlage erarbeiteter Ergebnisse zu einer eigenen Deutung gelangen; gewonnene Analyseergebnisse verwerten, um in einem vorgegebenen Textformat (z. B. Rede, Leserbrief, Diskussionsbeitrag) zu einer eigenen Deutung zu gelangen.", afb: "II–III" },
+      { operator: "erläutern", definition: "Historische Sachverhalte durch Wissen und Einsichten in einen Zusammenhang einordnen und durch zusätzliche Informationen und Beispiele verdeutlichen.", afb: "überw. II" },
+      { operator: "herausarbeiten", definition: "Aus Materialien bestimmte historische Sachverhalte herausfinden, die nicht explizit genannt werden, und Zusammenhänge zwischen ihnen herstellen.", afb: "überw. II" },
+      { operator: "nennen", definition: "Informationen / Sachverhalte / Merkmale zielgerichtet unkommentiert zusammentragen.", afb: "I–II" },
+      { operator: "Stellung nehmen", definition: "Eine Problemstellung / eine Bewertung / eine Position auf der Grundlage fachlicher Kenntnisse prüfen und nach sorgfältiger Abwägung eine Einschätzung formulieren.", afb: "III" },
+      { operator: "untersuchen", definition: "Materialien oder historische Sachverhalte kriterienorientiert bzw. aspektgeleitet erschließen.", afb: "überw. II" },
+      { operator: "vergleichen", definition: "Auf der Grundlage von Kriterien historische Sachverhalte problembezogen gegenüberstellen, um Gemeinsamkeiten, Unterschiede, Teil-Identitäten, Ähnlichkeiten, Abweichungen oder Gegensätze darzustellen.", afb: "II–III" },
+      { operator: "zusammenfassen", definition: "Sachverhalte / Aussagen komprimiert darstellen.", afb: "I–II" }
+    ];
+
+    const JUDGEMENT_EXAMPLES = [
+      { kind: "Sachurteil", operator: "beurteilen", title: "Französische Revolution", text: "Die Französische Revolution ist als historischer Wendepunkt zu beurteilen, da sie die absolutistische Herrschaft infrage stellte und neue politische Leitideen wie Volkssouveränität, Freiheit und Gleichheit verbreitete. Zwar führte sie auch zu Gewalt und politischer Instabilität, dennoch veränderte sie langfristig das politische Denken in Europa. Ihr Stellenwert ist daher sehr hoch.", explanation: "Sachurteil: Der historische Stellenwert wird ohne eigenen Wertebezug bestimmt." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Industrielle Revolution", text: "Die Industrialisierung kann als tiefgreifender gesellschaftlicher und wirtschaftlicher Umbruch beurteilt werden. Sie führte zu neuen Produktionsweisen, Urbanisierung und wirtschaftlichem Wachstum. Gleichzeitig entstanden soziale Probleme wie Armut, schlechte Arbeitsbedingungen und Wohnungsnot. Insgesamt hatte sie einen sehr hohen Stellenwert, weil sie Wirtschaft und Gesellschaft dauerhaft veränderte.", explanation: "Sachurteil: Die Bedeutung im historischen Zusammenhang wird abgewogen." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Bismarcks Sozialgesetzgebung", text: "Bismarcks Sozialgesetzgebung ist als wichtiger Schritt in der Entwicklung des modernen Sozialstaats zu beurteilen. Sie verbesserte die Absicherung von Arbeitern bei Krankheit, Unfall und Alter. Allerdings diente sie auch politischen Zielen, da Bismarck die Arbeiterschaft stärker an den Staat binden und die Sozialdemokratie schwächen wollte. Insgesamt war ihr Stellenwert hoch, auch wenn ihre Motive nicht nur sozialpolitisch waren.", explanation: "Sachurteil: Es geht um Stellenwert, Ursachen und Folgen, nicht um eigene Wertmaßstäbe." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Versailler Vertrag", text: "Der Versailler Vertrag ist als bedeutender Faktor für die politische Instabilität der Weimarer Republik zu beurteilen. Er belastete Deutschland durch Gebietsverluste, Reparationszahlungen und die Kriegsschuldfrage. Gleichzeitig war er nicht die alleinige Ursache für das Scheitern der Weimarer Republik, da auch innere politische Konflikte und wirtschaftliche Krisen eine Rolle spielten. Sein Stellenwert war daher hoch, aber nicht allein entscheidend.", explanation: "Sachurteil: Die historische Bedeutung wird differenziert eingeordnet." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Weimarer Verfassung", text: "Die Weimarer Verfassung ist ambivalent zu beurteilen. Einerseits enthielt sie demokratische Elemente wie allgemeine Wahlen, Grundrechte und parlamentarische Strukturen. Andererseits schwächten Regelungen wie Artikel 48 und die starke Stellung des Reichspräsidenten die parlamentarische Demokratie. Insgesamt hatte die Verfassung einen hohen Stellenwert, da sie sowohl demokratische Chancen eröffnete als auch strukturelle Risiken enthielt.", explanation: "Sachurteil: Chancen und Risiken werden im historischen Zusammenhang abgewogen." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Weltwirtschaftskrise 1929", text: "Die Weltwirtschaftskrise ist als entscheidender Verstärker der politischen Krise der Weimarer Republik zu beurteilen. Sie führte zu Massenarbeitslosigkeit, sozialer Not und Vertrauensverlust in demokratische Parteien. Dennoch war sie nicht die alleinige Ursache für den Aufstieg der Nationalsozialisten, da auch antidemokratische Einstellungen und politische Fehler eine Rolle spielten. Insgesamt hatte sie einen sehr hohen Stellenwert.", explanation: "Sachurteil: Die Krise wird als Faktor in einer Ursachenstruktur eingeordnet." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Ernennung Hitlers zum Reichskanzler", text: "Die Ernennung Hitlers zum Reichskanzler am 30. Januar 1933 ist als entscheidender Einschnitt in der deutschen Geschichte zu beurteilen. Sie ermöglichte den Nationalsozialisten den Zugang zur staatlichen Macht und leitete die Zerstörung der Demokratie ein. Obwohl Hitler legal ernannt wurde, nutzte die NSDAP die Macht anschließend zur Errichtung einer Diktatur. Der Stellenwert dieses Ereignisses ist daher sehr hoch.", explanation: "Sachurteil: Der historische Einschnitt und seine Folgen werden bestimmt." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Ermächtigungsgesetz 1933", text: "Das Ermächtigungsgesetz ist als zentraler Schritt zur Errichtung der nationalsozialistischen Diktatur zu beurteilen. Es entmachtete das Parlament und übertrug der Regierung weitreichende Gesetzgebungsbefugnisse. Dadurch wurde die Gewaltenteilung faktisch aufgehoben. Insgesamt hatte das Gesetz einen außerordentlich hohen Stellenwert für die Zerstörung des demokratischen Rechtsstaats.", explanation: "Sachurteil: Der Stellenwert für die Errichtung der Diktatur wird erklärt." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "NS-Propaganda", text: "Die NS-Propaganda ist als wichtiges Herrschaftsinstrument des Nationalsozialismus zu beurteilen. Sie diente dazu, die Bevölkerung ideologisch zu beeinflussen, Zustimmung zu erzeugen und Feindbilder zu verbreiten. Allerdings beruhte die NS-Herrschaft nicht allein auf Propaganda, sondern auch auf Terror, Repression und Kontrolle. Ihr Stellenwert war daher hoch, aber Teil eines umfassenderen Herrschaftssystems.", explanation: "Sachurteil: Der Stellenwert wird eingeordnet, ohne persönliche Wertmaßstäbe offenzulegen." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Appeasement-Politik", text: "Die Appeasement-Politik Großbritanniens und Frankreichs ist differenziert zu beurteilen. Einerseits sollte sie einen erneuten Krieg verhindern und war vor dem Hintergrund der Erfahrungen des Ersten Weltkriegs nachvollziehbar. Andererseits ermutigte sie Hitler, seine aggressive Außenpolitik fortzusetzen. Insgesamt hatte sie einen hohen Stellenwert, da sie die Expansion des Deutschen Reiches zunächst nicht wirksam stoppte.", explanation: "Sachurteil: Unterschiedliche historische Aspekte werden abgewogen." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Berliner Luftbrücke", text: "Die Berliner Luftbrücke ist als bedeutendes Ereignis im frühen Kalten Krieg zu beurteilen. Sie zeigte die Entschlossenheit der Westmächte, West-Berlin nicht aufzugeben, und stärkte die Bindung der westdeutschen Bevölkerung an die USA und ihre Verbündeten. Gleichzeitig verschärfte sie die Blockbildung zwischen Ost und West. Ihr Stellenwert war daher sowohl symbolisch als auch politisch hoch.", explanation: "Sachurteil: Symbolische und politische Bedeutung werden historisch eingeordnet." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Bau der Berliner Mauer", text: "Der Bau der Berliner Mauer ist als zentraler Einschnitt in der Geschichte der deutschen Teilung zu beurteilen. Er stoppte die Massenflucht aus der DDR und stabilisierte kurzfristig das SED-Regime. Gleichzeitig machte er die Unfreiheit der DDR deutlich sichtbar. Insgesamt hatte der Mauerbau einen sehr hohen Stellenwert für die Verfestigung der deutschen Teilung.", explanation: "Sachurteil: Es wird erklärt, warum der Mauerbau historisch bedeutsam war." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Fall der Berliner Mauer", text: "Der Fall der Berliner Mauer ist als historischer Wendepunkt zu beurteilen. Er symbolisierte das Ende der deutschen Teilung und beschleunigte den Prozess der Wiedervereinigung. Zugleich war er Teil einer größeren Entwicklung, nämlich des Zusammenbruchs der kommunistischen Systeme in Osteuropa. Sein Stellenwert ist daher sehr hoch.", explanation: "Sachurteil: Der Fall der Mauer wird als Wendepunkt und Teil einer größeren Entwicklung eingeordnet." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Wiedervereinigung 1990", text: "Die deutsche Wiedervereinigung ist als bedeutender politischer Einschnitt zu beurteilen. Sie beendete die staatliche Teilung Deutschlands und veränderte die politische Ordnung Europas. Gleichzeitig brachte sie wirtschaftliche, soziale und gesellschaftliche Herausforderungen mit sich. Insgesamt hatte sie einen sehr hohen Stellenwert für Deutschland und Europa.", explanation: "Sachurteil: Folgen und Bedeutung für Deutschland und Europa werden historisch bestimmt." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Kolonialismus", text: "Der europäische Kolonialismus ist als tiefgreifender historischer Prozess zu beurteilen, der politische, wirtschaftliche und kulturelle Folgen für viele Regionen der Welt hatte. Er führte zur Ausbeutung von Ressourcen, zur Unterdrückung lokaler Bevölkerungen und zur Veränderung bestehender Gesellschaftsstrukturen. Sein Stellenwert ist sehr hoch, da seine Folgen bis heute nachwirken.", explanation: "Sachurteil: Die langfristige historische Wirkung wird beschrieben und eingeordnet." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Berliner Mauer kurz", text: "Der Bau der Berliner Mauer ist als wichtiger Einschnitt in der Geschichte der deutschen Teilung zu beurteilen, da er die Fluchtbewegung aus der DDR stoppte und die Teilung Deutschlands dauerhaft sichtbar machte.", explanation: "Sachurteil: Der Satz bestimmt den historischen Stellenwert des Ereignisses." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Ermächtigungsgesetz kurz", text: "Das Ermächtigungsgesetz ist als entscheidender Schritt zur Errichtung der NS-Diktatur zu beurteilen, da es Parlament und Gewaltenteilung ausschaltete.", explanation: "Sachurteil: Es wird die Bedeutung für die Errichtung der Diktatur eingeordnet." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Industrialisierung kurz", text: "Die Industrialisierung ist als tiefgreifender wirtschaftlicher und gesellschaftlicher Wandel zu beurteilen, da sie Produktion, Arbeitswelt und Städte dauerhaft veränderte.", explanation: "Sachurteil: Der Satz ordnet die Industrialisierung als historischen Wandel ein." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Französische Revolution kurz", text: "Die Französische Revolution ist als bedeutender Wendepunkt zu beurteilen, da sie absolutistische Herrschaft infrage stellte und moderne politische Ideen verbreitete.", explanation: "Sachurteil: Der historische Stellenwert wird ohne eigene moralische Maßstäbe benannt." },
+      { kind: "Sachurteil", operator: "beurteilen", title: "Kolonialismus kurz", text: "Der Kolonialismus ist als bedeutender historischer Prozess zu beurteilen, da er globale Machtverhältnisse, Wirtschaft und Gesellschaften nachhaltig prägte.", explanation: "Sachurteil: Die Bedeutung des Prozesses wird historisch eingeordnet." },
+
+      { kind: "Werturteil", operator: "bewerten", title: "Französische Revolution", text: "Auf Grundlage der Werte des Grundgesetzes, insbesondere Freiheit, Gleichheit und politischer Mitbestimmung, bewerte ich die Ziele der Französischen Revolution grundsätzlich positiv. Sie richteten sich gegen absolutistische Herrschaft und stärkten die Idee gleicher Rechte. Kritisch zu bewerten ist jedoch die Gewalt während der Revolution, besonders während der Schreckensherrschaft. Insgesamt bewerte ich die Revolution daher ambivalent: Ihre Freiheitsideen sind positiv, ihre gewaltsame Umsetzung teilweise klar abzulehnen.", explanation: "Werturteil: Es werden eigene Maßstäbe wie Freiheit, Gleichheit und Mitbestimmung offengelegt." },
+      { kind: "Werturteil", operator: "bewerten", title: "Industrielle Revolution", text: "Gemessen an Menschenwürde, sozialer Gerechtigkeit und Schutz der Schwächeren bewerte ich die sozialen Folgen der Industrialisierung kritisch. Zwar brachte sie technischen Fortschritt und wirtschaftliches Wachstum, jedoch litten viele Arbeiterinnen, Arbeiter und Kinder unter Ausbeutung, Armut und gefährlichen Arbeitsbedingungen. Aus heutiger Sicht sind diese Zustände mit den Werten des Grundgesetzes nicht vereinbar. Deshalb bewerte ich die Industrialisierung sozialgeschichtlich ambivalent.", explanation: "Werturteil: Menschenwürde und soziale Gerechtigkeit werden als Maßstäbe genutzt." },
+      { kind: "Werturteil", operator: "bewerten", title: "Kinderarbeit in der Industrialisierung", text: "Auf Grundlage der Menschenwürde und des Rechts auf freie Entfaltung bewerte ich Kinderarbeit in der Industrialisierung eindeutig negativ. Kinder wurden häufig körperlich überfordert, schlecht bezahlt und ihrer Bildungschancen beraubt. Auch wenn Familien damals oft aus wirtschaftlicher Not darauf angewiesen waren, ist diese Ausbeutung nach heutigen Wertmaßstäben nicht zu rechtfertigen.", explanation: "Werturteil: Der Maßstab Menschenwürde wird ausdrücklich genannt." },
+      { kind: "Werturteil", operator: "bewerten", title: "Bismarcks Sozialgesetzgebung", text: "Ausgehend von sozialer Sicherheit und Menschenwürde bewerte ich Bismarcks Sozialgesetzgebung grundsätzlich positiv, weil sie Arbeiter erstmals gegen Krankheit, Unfall und Alter absicherte. Gleichzeitig muss berücksichtigt werden, dass Bismarck auch politische Ziele verfolgte und die Sozialdemokratie schwächen wollte. Daher bewerte ich die Maßnahmen insgesamt positiv in ihrer Wirkung, aber kritisch hinsichtlich ihrer politischen Absicht.", explanation: "Werturteil: Soziale Sicherheit und Menschenwürde werden als Wertmaßstäbe offengelegt." },
+      { kind: "Werturteil", operator: "bewerten", title: "Sozialistengesetze Bismarcks", text: "Auf Grundlage von Meinungsfreiheit, politischer Teilhabe und Demokratie bewerte ich die Sozialistengesetze kritisch. Sie schränkten politische Organisationen und oppositionelle Bewegungen ein. Auch wenn Bismarck sie mit der Stabilität des Staates begründete, verletzten sie aus heutiger Sicht demokratische Grundrechte. Deshalb bewerte ich sie als nicht vereinbar mit den Wertvorstellungen des Grundgesetzes.", explanation: "Werturteil: Meinungsfreiheit, Teilhabe und Demokratie sind klare Maßstäbe." },
+      { kind: "Werturteil", operator: "bewerten", title: "Versailler Vertrag", text: "Aus heutiger Sicht lässt sich der Versailler Vertrag ambivalent bewerten. Einerseits ist es nachvollziehbar, dass die Siegermächte nach dem Ersten Weltkrieg Sicherheit und Wiedergutmachung verlangten. Andererseits belasteten harte Reparationsforderungen und die alleinige Kriegsschuldzuweisung die junge Weimarer Republik stark. Gemessen an Frieden, Gerechtigkeit und internationaler Verständigung bewerte ich den Vertrag daher kritisch, aber nicht einseitig.", explanation: "Werturteil: Frieden, Gerechtigkeit und Verständigung dienen als Wertmaßstäbe." },
+      { kind: "Werturteil", operator: "bewerten", title: "Weimarer Demokratie", text: "Auf Grundlage demokratischer Werte wie freier Wahlen, politischer Beteiligung und Rechtsstaatlichkeit bewerte ich die Weimarer Republik grundsätzlich positiv. Sie war Deutschlands erste parlamentarische Demokratie und ermöglichte vielen Bürgerinnen und Bürgern politische Mitbestimmung. Kritisch ist jedoch, dass sie durch antidemokratische Kräfte, politische Gewalt und strukturelle Schwächen stark gefährdet war. Insgesamt bewerte ich sie als wichtigen, aber instabilen demokratischen Versuch.", explanation: "Werturteil: Demokratische Werte und Rechtsstaatlichkeit werden offengelegt." },
+      { kind: "Werturteil", operator: "bewerten", title: "Ernennung Hitlers zum Reichskanzler", text: "Auf Grundlage der Werte des Grundgesetzes, besonders Demokratie, Menschenwürde und Rechtsstaatlichkeit, bewerte ich die Ernennung Hitlers zum Reichskanzler äußerst kritisch. Sie eröffnete einer antidemokratischen und menschenverachtenden Bewegung den Zugang zur Macht. Auch wenn die Ernennung formal legal erfolgte, führte sie zur Zerstörung der Demokratie und zur Errichtung einer Diktatur. Deshalb ist sie aus heutiger Sicht klar negativ zu bewerten.", explanation: "Werturteil: Grundgesetzwerte werden ausdrücklich als Bewertungsmaßstab genannt." },
+      { kind: "Werturteil", operator: "bewerten", title: "Ermächtigungsgesetz", text: "Gemessen an Demokratie, Gewaltenteilung und Rechtsstaatlichkeit bewerte ich das Ermächtigungsgesetz eindeutig negativ. Es schaltete das Parlament aus und ermöglichte der Regierung, ohne demokratische Kontrolle Gesetze zu erlassen. Damit wurde eine wesentliche Grundlage des Rechtsstaats zerstört. Nach den Wertvorstellungen des Grundgesetzes ist das Ermächtigungsgesetz deshalb klar abzulehnen.", explanation: "Werturteil: Demokratie, Gewaltenteilung und Rechtsstaatlichkeit werden als Maßstäbe genannt." },
+      { kind: "Werturteil", operator: "bewerten", title: "NS-Diktatur", text: "Auf Grundlage von Menschenwürde, Freiheit, Gleichheit und Rechtsstaatlichkeit bewerte ich die nationalsozialistische Diktatur eindeutig negativ. Sie beruhte auf Terror, Verfolgung, Rassismus, Antisemitismus und der Abschaffung demokratischer Rechte. Unterschiedliche Perspektiven ändern nichts daran, dass die NS-Herrschaft fundamentale Menschenrechte verletzte. Deshalb ist sie mit den Werten des Grundgesetzes unvereinbar.", explanation: "Werturteil: Menschenwürde, Freiheit, Gleichheit und Rechtsstaatlichkeit sind klare Maßstäbe." },
+      { kind: "Werturteil", operator: "bewerten", title: "Judenverfolgung im Nationalsozialismus", text: "Gemessen an der unantastbaren Menschenwürde bewerte ich die Judenverfolgung im Nationalsozialismus eindeutig als verbrecherisch und unmenschlich. Menschen wurden entrechtet, ausgegrenzt, verfolgt und ermordet. Eine Rechtfertigung ist aus heutiger Sicht und auf Grundlage des Grundgesetzes ausgeschlossen. Mein Werturteil ist daher eindeutig ablehnend.", explanation: "Werturteil: Die Menschenwürde wird als zentraler Maßstab genutzt." },
+      { kind: "Werturteil", operator: "bewerten", title: "Widerstand gegen den Nationalsozialismus", text: "Auf Grundlage von Menschenwürde, Freiheit und Verantwortung bewerte ich den Widerstand gegen den Nationalsozialismus positiv. Menschen, die Widerstand leisteten, riskierten oft ihr Leben, um gegen Unrecht, Terror und Diktatur einzutreten. Zwar gab es unterschiedliche Motive und Formen des Widerstands, dennoch ist sein Einsatz gegen ein verbrecherisches Regime aus heutiger Sicht besonders anerkennenswert.", explanation: "Werturteil: Menschenwürde, Freiheit und Verantwortung sind offengelegte Wertmaßstäbe." },
+      { kind: "Werturteil", operator: "bewerten", title: "Attentat vom 20. Juli 1944", text: "Ausgehend von Menschenwürde, Rechtsstaatlichkeit und Verantwortung bewerte ich das Attentat vom 20. Juli 1944 grundsätzlich positiv, weil es sich gegen die nationalsozialistische Diktatur richtete. Zwar ist Gewalt als politisches Mittel grundsätzlich problematisch, jedoch zielte der Widerstand darauf, ein verbrecherisches Regime zu beenden. Unter Berücksichtigung der Extremsituation bewerte ich den Umsturzversuch daher als gerechtfertigten Widerstand.", explanation: "Werturteil: Der Satz nutzt Menschenwürde, Rechtsstaatlichkeit und Verantwortung als Maßstäbe." },
+      { kind: "Werturteil", operator: "bewerten", title: "Appeasement-Politik", text: "Auf Grundlage von Frieden und Schutz menschlichen Lebens lässt sich die Appeasement-Politik zunächst nachvollziehen, da ein weiterer Krieg verhindert werden sollte. Gleichzeitig ist sie kritisch zu bewerten, weil sie Hitlers aggressive Politik nicht stoppte und Staaten wie die Tschechoslowakei im Stich ließ. Aus heutiger Sicht bewerte ich sie daher ambivalent: friedenspolitisch verständlich, politisch aber folgenreich problematisch.", explanation: "Werturteil: Frieden und Schutz menschlichen Lebens werden als Maßstäbe offengelegt." },
+      { kind: "Werturteil", operator: "bewerten", title: "Atombombenabwürfe", text: "Gemessen an Menschenwürde und dem Schutz von Zivilisten bewerte ich die Atombombenabwürfe äußerst kritisch. Zwar wurde argumentiert, dass sie den Zweiten Weltkrieg schneller beenden sollten, jedoch trafen sie vor allem die Zivilbevölkerung und verursachten massenhaftes Leid. Unter Berücksichtigung verschiedener Perspektiven bleibt mein Werturteil, dass der Einsatz solcher Waffen mit humanitären Grundsätzen kaum vereinbar ist.", explanation: "Werturteil: Menschenwürde und Schutz von Zivilisten bilden den Bewertungsmaßstab." },
+      { kind: "Werturteil", operator: "bewerten", title: "Berliner Mauer", text: "Auf Grundlage von Freiheit, Menschenwürde und Freizügigkeit bewerte ich den Bau der Berliner Mauer eindeutig negativ. Die Mauer hinderte Menschen daran, ihren Wohnort frei zu wählen, trennte Familien und führte zu Gewalt an der Grenze. Auch wenn die DDR-Führung sie politisch begründete, war sie aus heutiger demokratischer Sicht ein Symbol der Unfreiheit.", explanation: "Werturteil: Freiheit, Menschenwürde und Freizügigkeit werden als Werte genannt." },
+      { kind: "Werturteil", operator: "bewerten", title: "Schießbefehl", text: "Gemessen an Menschenwürde und dem Recht auf Leben bewerte ich den Schießbefehl an der innerdeutschen Grenze eindeutig als unmenschlich und nicht zu rechtfertigen. Menschen wurden daran gehindert, die DDR zu verlassen, und bei Fluchtversuchen in Lebensgefahr gebracht. Nach den Wertvorstellungen des Grundgesetzes ist dies klar abzulehnen.", explanation: "Werturteil: Menschenwürde und das Recht auf Leben sind klare Wertmaßstäbe." },
+      { kind: "Werturteil", operator: "bewerten", title: "Friedliche Revolution 1989", text: "Auf Grundlage von Freiheit, Demokratie und politischer Mitbestimmung bewerte ich die Friedliche Revolution von 1989 sehr positiv. Bürgerinnen und Bürger setzten sich gewaltfrei für Grundrechte, freie Wahlen und das Ende der SED-Diktatur ein. Besonders positiv ist, dass der Wandel weitgehend friedlich verlief. Deshalb bewerte ich die Friedliche Revolution als bedeutendes demokratisches Ereignis.", explanation: "Werturteil: Freiheit, Demokratie und Mitbestimmung werden als Maßstäbe genutzt." },
+      { kind: "Werturteil", operator: "bewerten", title: "Deutsche Wiedervereinigung", text: "Gemessen an Freiheit, Selbstbestimmung und demokratischer Teilhabe bewerte ich die deutsche Wiedervereinigung grundsätzlich positiv. Sie ermöglichte den Menschen in der DDR politische Freiheit und demokratische Rechte. Zugleich müssen soziale und wirtschaftliche Schwierigkeiten berücksichtigt werden, die viele Menschen nach 1990 erlebten. Insgesamt bewerte ich die Wiedervereinigung positiv, aber nicht ohne Blick auf ihre Probleme.", explanation: "Werturteil: Freiheit, Selbstbestimmung und demokratische Teilhabe werden offengelegt." },
+      { kind: "Werturteil", operator: "bewerten", title: "Kolonialismus", text: "Auf Grundlage von Menschenwürde, Gleichheit und Selbstbestimmung bewerte ich den Kolonialismus eindeutig kritisch. Koloniale Herrschaft beruhte häufig auf Gewalt, Ausbeutung, Rassismus und der Unterdrückung lokaler Bevölkerungen. Auch wenn Kolonialmächte ihre Politik mit wirtschaftlichem Fortschritt oder angeblicher Zivilisierung rechtfertigten, ist dies nach heutigen Wertmaßstäben nicht haltbar. Deshalb bewerte ich den Kolonialismus negativ.", explanation: "Werturteil: Menschenwürde, Gleichheit und Selbstbestimmung sind die Wertmaßstäbe." },
+      { kind: "Werturteil", operator: "bewerten", title: "Berliner Mauer kurz", text: "Auf Grundlage von Freiheit und Menschenwürde bewerte ich den Bau der Berliner Mauer negativ, weil er Menschen einsperrte, Familien trennte und grundlegende Freiheitsrechte verletzte.", explanation: "Werturteil: Freiheit und Menschenwürde werden ausdrücklich genutzt." },
+      { kind: "Werturteil", operator: "bewerten", title: "Ermächtigungsgesetz kurz", text: "Gemessen an Demokratie und Rechtsstaatlichkeit bewerte ich das Ermächtigungsgesetz eindeutig negativ, weil es die demokratische Kontrolle beseitigte und diktatorische Herrschaft ermöglichte.", explanation: "Werturteil: Demokratie und Rechtsstaatlichkeit bilden den Maßstab." },
+      { kind: "Werturteil", operator: "bewerten", title: "Industrialisierung kurz", text: "Ausgehend von Menschenwürde und sozialer Gerechtigkeit bewerte ich die Industrialisierung ambivalent, weil sie Fortschritt brachte, aber zugleich viele Arbeiterinnen und Arbeiter ausbeutete.", explanation: "Werturteil: Menschenwürde und soziale Gerechtigkeit werden als Werte offengelegt." },
+      { kind: "Werturteil", operator: "bewerten", title: "Französische Revolution kurz", text: "Gemessen an Freiheit und Gleichheit bewerte ich die Ziele der Französischen Revolution positiv, die Gewalt der Schreckensherrschaft jedoch kritisch.", explanation: "Werturteil: Freiheit und Gleichheit sind klare Maßstäbe." },
+      { kind: "Werturteil", operator: "bewerten", title: "Kolonialismus kurz", text: "Auf Grundlage von Menschenwürde, Gleichheit und Selbstbestimmung bewerte ich den Kolonialismus negativ, weil er auf Ausbeutung, Unterdrückung und rassistischen Vorstellungen beruhte.", explanation: "Werturteil: Menschenwürde, Gleichheit und Selbstbestimmung werden offengelegt." }
+    ];
+
+    const state = {
+      mode: null,
+      questionBank: [],
+      players: [],
+      currentPlayer: 0,
+      remaining: [],
+      retryPool: [],
+      currentQuestion: null,
+      currentOptions: [],
+      correctIndex: null,
+      locked: false,
+      timeLimit: 0,
+      timeLeft: 0,
+      timerId: null,
+      answeredCount: 0,
+      solo: { points: 0, correct: 0, wrong: 0, timeouts: 0, streak: 0, bestStreak: 0 }
+    };
+
+    const app = document.getElementById("app");
+    const confettiLayer = document.getElementById("confettiLayer");
+    const TIME_OPTIONS = [0, 10, 15, 20, 30, 45, 90];
+
+    function escapeHtml(text) {
+      return String(text)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function choice(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function isDuelMode() { return state.mode === "operator-duel" || state.mode === "judgement-duel"; }
+    function isJudgementMode() { return state.mode === "judgement-solo" || state.mode === "judgement-duel"; }
+    function timeLabel(seconds) { return seconds === 0 ? "Ohne Zeitlimit" : `${seconds} Sekunden`; }
+
+    function setTimeLimit(seconds) {
+      state.timeLimit = Number(seconds) || 0;
+      document.querySelectorAll(".time-chip").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.seconds) === state.timeLimit);
+      });
+    }
+
+    function timeSelectorHtml() {
+      return `
+        <div class="controls-card">
+          <h3 class="controls-title">Zeitlimit pro Frage</h3>
+          <div class="time-options">
+            ${TIME_OPTIONS.map(sec => `<button class="time-chip ${sec === state.timeLimit ? "active" : ""}" data-seconds="${sec}" type="button">${timeLabel(sec)}</button>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindTimeButtons() {
+      document.querySelectorAll(".time-chip").forEach(btn => {
+        btn.addEventListener("click", () => setTimeLimit(btn.dataset.seconds));
+      });
+    }
+
+    function startScreen() {
+      stopTimer();
+      app.innerHTML = `
+        <section class="screen">
+          <div class="glass hero">
+            <div class="topline">
+              <span class="pill">✅ Neue Version</span>
+              <span class="pill">⏱ Zeitlimit bis 90 Sekunden</span>
+              <span class="pill">⚖ Entweder-Oder-Duell</span>
+            </div>
+            <h1 class="title">Mr. Lehmanns Operatorentrainer</h1>
+            <p class="subtitle">Geschichte • Operatoren sicher erkennen • Sachurteil und Werturteil unterscheiden • Training oder Duell an einem Gerät</p>
+            <div class="hero-grid">
+              <div class="logo-orb"><div class="sheet"></div></div>
+              <div>
+                <p style="margin:0;color:#e2e8f0;font-size:1.13rem;line-height:1.65;max-width:980px;font-weight:720;">
+                  Diese Datei ist komplett neu aufgebaut. Du findest jetzt vier Startmöglichkeiten: klassisches Operatorentraining allein, klassisches Operatoren-Duell, Entweder-Oder allein und Entweder-Oder als Duell. Unten kannst du vor dem Start ein Zeitlimit auswählen.
+                </p>
+                ${timeSelectorHtml()}
+              </div>
+            </div>
+          </div>
+
+          <div class="mode-grid">
+            <div class="glass mode-card">
+              <div>
+                <h2 style="color:var(--gold)">Operatoren Training</h2>
+                <p>Definition lesen und den passenden Operator auswählen. Falsche Antworten kommen später wieder.</p>
+              </div>
+              <button class="btn blue full" id="operatorSoloBtn">Allein starten</button>
+            </div>
+
+            <div class="glass mode-card">
+              <div>
+                <h2 style="color:#34d399">Operatoren Duell</h2>
+                <p>2 bis 4 Spieler treten reihum an. Pro richtiger Antwort gibt es 10 Punkte.</p>
+              </div>
+              <button class="btn teal full" id="operatorDuelBtn">Duell starten</button>
+            </div>
+
+            <div class="glass mode-card">
+              <div>
+                <h2 style="color:#a78bfa">Entweder-Oder</h2>
+                <p>Entscheide bei vollständigen Beispielurteilen: Sachurteil oder Werturteil?</p>
+              </div>
+              <button class="btn violet full" id="judgementSoloBtn">Allein starten</button>
+            </div>
+
+            <div class="glass mode-card">
+              <div>
+                <h2 style="color:#fb923c">Entweder-Oder Duell</h2>
+                <p>Der neue Sach-/Werturteil-Modus als Wettbewerb für 2 bis 4 Spieler.</p>
+              </div>
+              <button class="btn orange full" id="judgementDuelBtn">Duell starten</button>
+            </div>
+          </div>
+          <p style="color:#64748b;text-align:center;margin:18px 0 0;font-size:.92rem;font-weight:800;">Version: ${APP_VERSION}</p>
+        </section>
+      `;
+      bindTimeButtons();
+      document.getElementById("operatorSoloBtn").addEventListener("click", () => startSolo("operator-solo"));
+      document.getElementById("operatorDuelBtn").addEventListener("click", () => duelSetupScreen("operator-duel"));
+      document.getElementById("judgementSoloBtn").addEventListener("click", () => startSolo("judgement-solo"));
+      document.getElementById("judgementDuelBtn").addEventListener("click", () => duelSetupScreen("judgement-duel"));
+    }
+
+    function startSolo(mode) {
+      state.mode = mode;
+      state.players = [{ name: "Training", score: 0, correct: 0, wrong: 0, timeouts: 0 }];
+      state.currentPlayer = 0;
+      state.solo = { points: 0, correct: 0, wrong: 0, timeouts: 0, streak: 0, bestStreak: 0 };
+      startGame();
+    }
+
+    function duelSetupScreen(mode) {
+      stopTimer();
+      const title = mode === "judgement-duel" ? "Entweder-Oder Duell" : "Operatoren Duell";
+      const hint = mode === "judgement-duel"
+        ? "Sachurteil oder Werturteil? Trage 2 bis 4 Spieler ein."
+        : "Definition → Operator. Trage 2 bis 4 Spieler ein.";
+      app.innerHTML = `
+        <section class="screen setup-wrap">
+          <div class="glass setup-card">
+            <h2>${title}</h2>
+            <p class="setup-sub">${hint} Aktuelles Zeitlimit: <strong>${timeLabel(state.timeLimit)}</strong></p>
+            ${timeSelectorHtml()}
+            <div class="players-grid">
+              ${[1,2,3,4].map(i => `
+                <div class="player-row">
+                  <div class="badge p${i}">${i}</div>
+                  <input type="text" id="player${i}" value="Spieler ${i}" autocomplete="off" />
+                </div>`).join("")}
+            </div>
+            <div class="button-row">
+              <button class="btn slate" id="backBtn">Zurück</button>
+              <button class="btn teal" id="startDuelBtn">Duell starten</button>
+            </div>
+          </div>
+        </section>
+      `;
+      bindTimeButtons();
+      document.getElementById("backBtn").addEventListener("click", startScreen);
+      document.getElementById("startDuelBtn").addEventListener("click", () => {
+        const names = [1,2,3,4].map(i => document.getElementById(`player${i}`).value.trim()).filter(Boolean);
+        const unique = [];
+        const seen = new Set();
+        for (const name of names) {
+          const key = name.toLowerCase();
+          if (!seen.has(key)) { seen.add(key); unique.push(name); }
+        }
+        if (unique.length < 2) {
+          document.querySelector(".setup-card").animate([
+            { transform: "translateX(0)" }, { transform: "translateX(-10px)" }, { transform: "translateX(10px)" },
+            { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(0)" }
+          ], { duration: 420, easing: "ease" });
+          return;
+        }
+        state.mode = mode;
+        state.players = unique.slice(0, 4).map(name => ({ name, score: 0, correct: 0, wrong: 0, timeouts: 0 }));
+        state.currentPlayer = 0;
+        startGame();
+      });
+    }
+
+    function startGame() {
+      stopTimer();
+      state.questionBank = isJudgementMode() ? JUDGEMENT_EXAMPLES : OPERATORS;
+      state.remaining = shuffle(state.questionBank.map((_, idx) => idx));
+      state.retryPool = [];
+      state.currentQuestion = null;
+      state.currentOptions = [];
+      state.correctIndex = null;
+      state.locked = false;
+      state.answeredCount = 0;
+      buildQuizScreen();
+      nextQuestion();
+    }
+
+    function buildQuizScreen() {
+      const quizTitle = isJudgementMode() ? "Sachurteil oder Werturteil?" : "Welche Operatoren-Bezeichnung passt?";
+      const modeLabel = modeName();
+      app.innerHTML = `
+        <section class="screen quiz-layout">
+          <aside class="glass sidebar">
+            <h2 class="sidebar-title">Spielstand</h2>
+            <div class="progress-label" id="progressLabel"></div>
+            <div class="timer-box" id="timerBox">
+              <div class="timer-line"><span>Zeit</span><span id="timerText"></span></div>
+              <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+            </div>
+            <div class="stat-list" id="scoreArea"></div>
+            <div class="side-note" id="modeHint"></div>
+            <div class="sidebar-actions">
+              <button class="btn slate" id="homeBtn">Startmenü</button>
+              <button class="btn violet" id="restartBtn">Neu starten</button>
+            </div>
+          </aside>
+
+          <main class="glass content">
+            <div class="question-shell" id="questionShell">
+              <div class="question-card">
+                <div class="question-head">
+                  <div class="small-orb"><div class="small-sheet"></div></div>
+                  <div>
+                    <div class="question-kicker">${escapeHtml(modeLabel)}</div>
+                    <h2 class="question-title" id="questionTitle">${escapeHtml(quizTitle)}</h2>
+                    <p class="question-text" id="questionText"></p>
+                    <div class="meta-row" id="metaRow"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="feedback" id="feedbackLine"></div>
+            <div class="choices" id="choicesGrid"></div>
+            <div class="explanation-box" id="explanationBox"></div>
+          </main>
+        </section>
+      `;
+      document.getElementById("homeBtn").addEventListener("click", startScreen);
+      document.getElementById("restartBtn").addEventListener("click", () => {
+        if (isDuelMode()) duelSetupScreen(state.mode);
+        else startSolo(state.mode);
+      });
+      buildChoiceButtons();
+    }
+
+    function buildChoiceButtons() {
+      const grid = document.getElementById("choicesGrid");
+      grid.innerHTML = "";
+      const labels = isJudgementMode() ? ["Sachurteil", "Werturteil"] : ["A", "B", "C", "D"];
+      labels.forEach((label, index) => {
+        const button = document.createElement("button");
+        button.className = `choice ${isJudgementMode() ? "binary" : ""}`;
+        button.dataset.index = index;
+        button.innerHTML = `
+          <div class="choice-inner">
+            <div class="choice-badge">${escapeHtml(isJudgementMode() ? (index === 0 ? "A" : "B") : label)}</div>
+            <div class="choice-text">${escapeHtml(label)}</div>
+          </div>`;
+        button.addEventListener("click", () => submitAnswer(index, false));
+        grid.appendChild(button);
+      });
+    }
+
+    function modeName() {
+      return {
+        "operator-solo": "Operatoren Training",
+        "operator-duel": "Operatoren Duell",
+        "judgement-solo": "Entweder-Oder Training",
+        "judgement-duel": "Entweder-Oder Duell"
+      }[state.mode] || "Training";
+    }
+
+    function updateSidebar() {
+      const unresolved = state.remaining.length + state.retryPool.length;
+      const total = state.questionBank.length;
+      document.getElementById("progressLabel").textContent = `Noch offen: ${unresolved} von ${total} Aufgaben`;
+      const scoreArea = document.getElementById("scoreArea");
+      const modeHint = document.getElementById("modeHint");
+      scoreArea.innerHTML = "";
+      if (!isDuelMode()) {
+        modeHint.textContent = isJudgementMode()
+          ? "Tipp: Sachurteil = historischer Stellenwert; Werturteil = eigener Maßstab wie Menschenwürde, Freiheit oder Demokratie."
+          : "Tipp: Falsche Operatoren kommen später erneut in den Pool.";
+        const stats = [
+          ["Punkte", state.solo.points, "linear-gradient(180deg,#60a5fa,#2563eb)", ""],
+          ["Richtig", state.solo.correct, "linear-gradient(180deg,#4ade80,#16a34a)", ""],
+          ["Falsch", state.solo.wrong, "linear-gradient(180deg,#fb7185,#dc2626)", `${state.solo.timeouts}× Zeit abgelaufen`],
+          ["Streak", state.solo.streak, "linear-gradient(180deg,#fbbf24,#f97316)", `Beste: ${state.solo.bestStreak}`]
+        ];
+        for (const [label, value, bg, sub] of stats) {
+          const card = document.createElement("div");
+          card.className = "stat-card";
+          card.style.background = bg;
+          card.innerHTML = `<div class="stat-inner"><div class="stat-name">${escapeHtml(label)}</div><div class="stat-value">${escapeHtml(value)}</div>${sub ? `<div class="stat-sub">${escapeHtml(sub)}</div>` : ""}</div>`;
+          scoreArea.appendChild(card);
+        }
+      } else {
+        const active = state.players[state.currentPlayer];
+        modeHint.textContent = `Am Zug: ${active ? active.name : "-"} • 10 Punkte pro richtiger Antwort`;
+        state.players.forEach((player, idx) => {
+          const card = document.createElement("div");
+          card.className = `turn-card ${idx === state.currentPlayer ? "active" : ""}`;
+          card.style.background = idx === 0 ? "linear-gradient(180deg,#60a5fa,#2563eb)" : idx === 1 ? "linear-gradient(180deg,#a78bfa,#7c3aed)" : idx === 2 ? "linear-gradient(180deg,#4ade80,#16a34a)" : "linear-gradient(180deg,#fbbf24,#f97316)";
+          card.innerHTML = `
+            <div class="turn-inner">
+              <div class="turn-name">${escapeHtml(player.name)}</div>
+              <div class="turn-points">${player.score} Punkte</div>
+              <div class="turn-line">${player.correct} richtig • ${player.wrong} falsch • ${player.timeouts} Zeitfehler</div>
+            </div>`;
+          scoreArea.appendChild(card);
+        });
+      }
+    }
+
+    function nextQuestion() {
+      stopTimer();
+      if (!state.remaining.length && state.retryPool.length) {
+        state.remaining = shuffle(state.retryPool);
+        state.retryPool = [];
+      }
+      if (!state.remaining.length) {
+        endScreen();
+        return;
+      }
+      state.locked = true;
+      document.getElementById("feedbackLine").textContent = "";
+      document.getElementById("feedbackLine").style.color = "var(--gold)";
+      document.getElementById("explanationBox").classList.remove("active");
+      document.getElementById("explanationBox").textContent = "";
+
+      state.currentQuestion = state.remaining.pop();
+      const q = state.questionBank[state.currentQuestion];
+
+      if (isJudgementMode()) setupJudgementQuestion(q);
+      else setupOperatorQuestion(q);
+
+      updateSidebar();
+      animateQuestionEntry();
+      setTimeout(() => {
+        state.locked = false;
+        startTimer();
+      }, 260);
+    }
+
+    function setupOperatorQuestion(q) {
+      document.getElementById("questionTitle").textContent = "Welche Operatoren-Bezeichnung passt?";
+      const textEl = document.getElementById("questionText");
+      textEl.textContent = q.definition;
+      textEl.classList.toggle("long", q.definition.length > 220);
+      const meta = document.getElementById("metaRow");
+      meta.innerHTML = `<span class="meta-chip">AFB: ${escapeHtml(q.afb)}</span><span class="meta-chip">Definition → Operator</span>`;
+      const wrongs = OPERATORS.map((item, idx) => ({ idx, operator: item.operator })).filter(item => item.idx !== state.currentQuestion);
+      const options = shuffle([...shuffle(wrongs).slice(0, 3).map(item => item.operator), q.operator]);
+      state.currentOptions = options;
+      state.correctIndex = options.indexOf(q.operator);
+      document.querySelectorAll(".choice").forEach((button, index) => {
+        button.className = "choice";
+        button.querySelector(".choice-badge").textContent = ["A", "B", "C", "D"][index];
+        button.querySelector(".choice-text").textContent = options[index];
+      });
+    }
+
+    function setupJudgementQuestion(q) {
+      document.getElementById("questionTitle").textContent = "Ist das ein Sachurteil oder ein Werturteil?";
+      const textEl = document.getElementById("questionText");
+      textEl.textContent = q.text;
+      textEl.classList.toggle("long", q.text.length > 260);
+      const meta = document.getElementById("metaRow");
+      meta.innerHTML = `<span class="meta-chip">Thema: ${escapeHtml(q.title)}</span><span class="meta-chip">Entweder-Oder</span>`;
+      state.currentOptions = ["Sachurteil", "Werturteil"];
+      state.correctIndex = q.kind === "Sachurteil" ? 0 : 1;
+      document.querySelectorAll(".choice").forEach((button, index) => {
+        button.className = "choice binary";
+        button.querySelector(".choice-badge").textContent = index === 0 ? "A" : "B";
+        button.querySelector(".choice-text").textContent = state.currentOptions[index];
+      });
+    }
+
+    function startTimer() {
+      const box = document.getElementById("timerBox");
+      if (!state.timeLimit) {
+        box.classList.remove("active");
+        return;
+      }
+      state.timeLeft = state.timeLimit;
+      box.classList.add("active");
+      renderTimer();
+      state.timerId = setInterval(() => {
+        state.timeLeft -= 1;
+        renderTimer();
+        if (state.timeLeft <= 0) {
+          stopTimer(false);
+          submitAnswer(-1, true);
+        }
+      }, 1000);
+    }
+
+    function renderTimer() {
+      const text = document.getElementById("timerText");
+      const fill = document.getElementById("timerFill");
+      if (!text || !fill || !state.timeLimit) return;
+      text.textContent = `${Math.max(0, state.timeLeft)} s`;
+      const pct = Math.max(0, Math.min(100, (state.timeLeft / state.timeLimit) * 100));
+      fill.style.width = `${pct}%`;
+    }
+
+    function stopTimer(resetVisual = true) {
+      if (state.timerId) clearInterval(state.timerId);
+      state.timerId = null;
+      if (resetVisual) state.timeLeft = 0;
+    }
+
+    function animateQuestionEntry() {
+      const shell = document.getElementById("questionShell");
+      shell.animate([
+        { transform: "translateY(8px) scale(.99)", filter: "brightness(.94)" },
+        { transform: "translateY(0) scale(1)", filter: "brightness(1)" }
+      ], { duration: 260, easing: "ease-out" });
+      document.getElementById("questionText").animate([
+        { opacity: .25, transform: "translateY(10px)" },
+        { opacity: 1, transform: "translateY(0)" }
+      ], { duration: 280, easing: "ease-out" });
+    }
+
+    function submitAnswer(index, timedOut) {
+      if (state.locked && !timedOut) return;
+      stopTimer(false);
+      state.locked = true;
+      const q = state.questionBank[state.currentQuestion];
+      const correct = !timedOut && index === state.correctIndex;
+      const buttons = document.querySelectorAll(".choice");
+      buttons.forEach(btn => btn.classList.add("locked"));
+      if (buttons[state.correctIndex]) buttons[state.correctIndex].classList.add("correct");
+      if (!correct && buttons[index]) buttons[index].classList.add("wrong");
+      if (timedOut) {
+        document.getElementById("feedbackLine").textContent = `Zeit abgelaufen! Richtig wäre: ${isJudgementMode() ? q.kind : q.operator}`;
+      } else if (correct) {
+        document.getElementById("feedbackLine").textContent = isJudgementMode()
+          ? `Richtig! Das ist ein ${q.kind}. +10 Punkte`
+          : `Richtig! ${q.operator} ist korrekt. +10 Punkte`;
+      } else {
+        document.getElementById("feedbackLine").textContent = isJudgementMode()
+          ? `Noch nicht. Richtig wäre: ${q.kind}`
+          : `Noch nicht. Richtig wäre: ${q.operator}`;
+      }
+      document.getElementById("feedbackLine").style.color = correct ? "#22c55e" : "#f87171";
+
+      const explanationBox = document.getElementById("explanationBox");
+      if (isJudgementMode()) {
+        explanationBox.textContent = q.explanation;
+        explanationBox.classList.add("active");
+      }
+
+      applyScore(correct, timedOut);
+      pulseQuestion(correct);
+      if (correct) createSparkles(isJudgementMode() ? "#a78bfa" : "#22c55e");
+      else shakeQuestion();
+      updateSidebar();
+
+      setTimeout(() => {
+        if (isDuelMode()) state.currentPlayer = (state.currentPlayer + 1) % state.players.length;
+        nextQuestion();
+      }, isJudgementMode() ? 2350 : 1750);
+    }
+
+    function applyScore(correct, timedOut) {
+      if (correct) {
+        if (isDuelMode()) {
+          const p = state.players[state.currentPlayer];
+          p.score += 10;
+          p.correct += 1;
+        } else {
+          state.solo.points += 10;
+          state.solo.correct += 1;
+          state.solo.streak += 1;
+          state.solo.bestStreak = Math.max(state.solo.bestStreak, state.solo.streak);
+        }
+        state.answeredCount += 1;
+      } else {
+        state.retryPool.push(state.currentQuestion);
+        if (isDuelMode()) {
+          const p = state.players[state.currentPlayer];
+          p.wrong += 1;
+          if (timedOut) p.timeouts += 1;
+        } else {
+          state.solo.wrong += 1;
+          if (timedOut) state.solo.timeouts += 1;
+          state.solo.streak = 0;
+        }
+      }
+    }
+
+    function pulseQuestion(correct) {
+      const shell = document.getElementById("questionShell");
+      shell.animate([
+        { background: correct ? "linear-gradient(180deg,#4ade80,#16a34a)" : "linear-gradient(180deg,#fb7185,#dc2626)" },
+        { background: "linear-gradient(180deg,#60a5fa,#2563eb)" }
+      ], { duration: 720, easing: "ease" });
+    }
+
+    function shakeQuestion() {
+      const shell = document.getElementById("questionShell");
+      shell.animate([
+        { transform: "translateX(0)" }, { transform: "translateX(-10px)" }, { transform: "translateX(10px)" },
+        { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(0)" }
+      ], { duration: 420, easing: "ease" });
+    }
+
+    function createSparkles(color) {
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement("div");
+        dot.className = "sparkle";
+        dot.style.background = color;
+        dot.style.left = `${40 + Math.random() * (window.innerWidth - 80)}px`;
+        dot.style.top = `${30 + Math.random() * 110}px`;
+        dot.style.setProperty("--sx", `${-90 + Math.random() * 180}px`);
+        dot.style.setProperty("--sy", `${10 + Math.random() * 95}px`);
+        confettiLayer.appendChild(dot);
+        setTimeout(() => dot.remove(), 720);
+      }
+    }
+
+    function endScreen() {
+      stopTimer();
+      if (!isDuelMode()) renderSoloResults();
+      else renderDuelResults();
+      createConfetti();
+    }
+
+    function renderSoloResults() {
+      const subtitle = isJudgementMode() ? "Entweder-Oder Training abgeschlossen" : "Operatoren Training abgeschlossen";
+      app.innerHTML = `
+        <section class="screen results-wrap">
+          <div class="glass hero">
+            <div class="topline"><span class="pill">🎉 Geschafft</span><span class="pill">${escapeHtml(modeName())}</span></div>
+            <h1 class="title">Mr. Lehmanns Operatorentrainer</h1>
+            <p class="subtitle">${escapeHtml(subtitle)}. Alle Aufgaben wurden erfolgreich durchgespielt.</p>
+          </div>
+          <div class="glass results-card">
+            <h2 class="results-title">Dein Ergebnis</h2>
+            <div class="result-grid">
+              ${tileHtml("Punkte", state.solo.points, "linear-gradient(180deg,#60a5fa,#2563eb)")}
+              ${tileHtml("Richtig", state.solo.correct, "linear-gradient(180deg,#4ade80,#16a34a)")}
+              ${tileHtml("Falsch", state.solo.wrong, "linear-gradient(180deg,#fb7185,#dc2626)")}
+              ${tileHtml("Beste Streak", state.solo.bestStreak, "linear-gradient(180deg,#fbbf24,#f97316)")}
+            </div>
+            <p class="results-sub">${state.solo.wrong <= 3 ? "Stark! Das sah sehr sicher aus." : "Weiter üben lohnt sich – die Wiederholungen helfen beim Festigen."}</p>
+            <div class="button-row">
+              <button class="btn blue" id="againBtn">Nochmal spielen</button>
+              <button class="btn slate" id="homeAfterBtn">Zum Startmenü</button>
+            </div>
+          </div>
+        </section>
+      `;
+      document.getElementById("againBtn").addEventListener("click", () => startSolo(state.mode));
+      document.getElementById("homeAfterBtn").addEventListener("click", startScreen);
+    }
+
+    function renderDuelResults() {
+      const ranking = [...state.players].sort((a, b) => (b.score - a.score) || (b.correct - a.correct) || (a.wrong - b.wrong));
+      const winner = ranking[0];
+      app.innerHTML = `
+        <section class="screen results-wrap">
+          <div class="glass hero">
+            <div class="topline"><span class="pill">🏆 Duell beendet</span><span class="pill">${escapeHtml(modeName())}</span></div>
+            <h1 class="title">Mr. Lehmanns Operatorentrainer</h1>
+            <p class="subtitle">Alle Aufgaben wurden erfolgreich durchgespielt. Hier ist die Rangliste.</p>
+          </div>
+          <div class="winner-grid">
+            <div class="glass results-card">
+              <h2 class="results-title">Sieger</h2>
+              <div style="font-family:Georgia,serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#34d399;margin-top:14px;overflow-wrap:anywhere;">${escapeHtml(winner.name)}</div>
+              <div style="font-size:2rem;font-weight:1000;margin-top:8px;">${winner.score} Punkte</div>
+              <p class="results-sub">Glückwunsch! ${winner.correct} richtige Antworten.</p>
+            </div>
+            <div class="glass results-card">
+              <h2 class="results-title">Rangliste</h2>
+              <div class="rank-list">
+                ${ranking.map((p, i) => `
+                  <div class="rank-card" style="background:${i === 0 ? "linear-gradient(180deg,#fbbf24,#f97316)" : i === 1 ? "linear-gradient(180deg,#cbd5e1,#94a3b8)" : i === 2 ? "linear-gradient(180deg,#fb923c,#ea580c)" : "linear-gradient(180deg,#60a5fa,#2563eb)"}">
+                    <div class="rank-inner">
+                      <div class="rank-name">#${i + 1} ${escapeHtml(p.name)}</div>
+                      <div class="rank-line">${p.score} Punkte • ${p.correct} richtig • ${p.wrong} falsch • ${p.timeouts} Zeitfehler</div>
+                    </div>
+                  </div>`).join("")}
+              </div>
+            </div>
+          </div>
+          <div class="button-row" style="justify-content:center;">
+            <button class="btn teal" id="againDuelBtn">Nochmal spielen</button>
+            <button class="btn slate" id="homeDuelBtn">Zum Startmenü</button>
+          </div>
+        </section>
+      `;
+      document.getElementById("againDuelBtn").addEventListener("click", () => duelSetupScreen(state.mode));
+      document.getElementById("homeDuelBtn").addEventListener("click", startScreen);
+    }
+
+    function tileHtml(label, value, bg) {
+      return `<div class="stat-card" style="background:${bg}"><div class="stat-inner"><div class="stat-name">${escapeHtml(label)}</div><div class="stat-value">${escapeHtml(value)}</div></div></div>`;
+    }
+
+    function createConfetti() {
+      confettiLayer.innerHTML = "";
+      const colors = ["#38bdf8", "#fbbf24", "#a78bfa", "#34d399", "#fb7185", "#f97316"];
+      for (let i = 0; i < 140; i++) {
+        const piece = document.createElement("div");
+        piece.className = `piece ${Math.random() > .5 ? "circle" : ""}`;
+        piece.style.background = choice(colors);
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.top = `${-20 - Math.random() * 140}px`;
+        piece.style.setProperty("--dx", `${-180 + Math.random() * 360}px`);
+        piece.style.setProperty("--rot", `${-360 + Math.random() * 720}deg`);
+        piece.style.animationDuration = `${3 + Math.random() * 2.5}s`;
+        confettiLayer.appendChild(piece);
+      }
+      setTimeout(() => { confettiLayer.innerHTML = ""; }, 6000);
+    }
+
+    startScreen();
+  </script>
+</body>
+</html>
